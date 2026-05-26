@@ -303,7 +303,7 @@ export const Info = Schema.Struct({
       }),
       llm_stream_idle_timeout: Schema.optional(PositiveInt).annotate({
         description:
-          "Idle timeout in milliseconds for LLM streaming responses. Fails and retries the stream if no event arrives within this window. Set to 0 to disable. Default: 30000 (30 seconds).",
+          "Idle timeout in milliseconds for LLM streaming responses. Fails and retries the stream if no event arrives within this window. Set to 0 to disable. Default: 15000 (15 seconds).",
       }),
     }),
   ),

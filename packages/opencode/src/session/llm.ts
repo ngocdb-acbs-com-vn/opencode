@@ -30,7 +30,7 @@ import { LLMRequestPrep } from "./llm/request"
 const log = Log.create({ service: "llm" })
 export const OUTPUT_TOKEN_MAX = ProviderTransform.OUTPUT_TOKEN_MAX
 
-export const DEFAULT_LLM_STREAM_IDLE_TIMEOUT_MS = 30_000
+export const DEFAULT_LLM_STREAM_IDLE_TIMEOUT_MS = 15_000
 
 export class LLMStreamIdleTimeout extends Error {
   readonly _tag = "LLMStreamIdleTimeout"
