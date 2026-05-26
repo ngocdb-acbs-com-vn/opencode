@@ -1172,9 +1172,12 @@ export function fromError(
     case e instanceof Error && (e as { _tag?: string })._tag === "LLMStreamIdleTimeout":
       return new APIError(
         {
-          message: e.message,
+          message: `LLM stream idle timeout - retrying request`,
           isRetryable: true,
-          metadata: {},
+          metadata: {
+            code: "STREAM_IDLE_TIMEOUT",
+            originalMessage: e.message,
+          },
         },
         { cause: e },
       ).toObject()
