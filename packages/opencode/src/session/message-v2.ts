@@ -1169,6 +1169,15 @@ export function fromError(
         },
         { cause: e },
       ).toObject()
+    case e instanceof Error && (e as { _tag?: string })._tag === "LLMStreamIdleTimeout":
+      return new APIError(
+        {
+          message: e.message,
+          isRetryable: true,
+          metadata: {},
+        },
+        { cause: e },
+      ).toObject()
     case e instanceof Error:
       return new NamedError.Unknown({ message: errorMessage(e) }, { cause: e }).toObject()
     default:
